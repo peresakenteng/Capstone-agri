@@ -1,9 +1,20 @@
-import React from 'react'
+import React from "react";
+import { useQuery } from "convex/react";
+import { api } from "../../convex/_generated/api";
 
 const Home = () => {
-  return (
-    <div>Home</div>
-  )
-}
+  const tasks = useQuery(api.tasks.get);
 
-export default Home
+  return (
+    <div className="w-screen flex  items-center justify-around">
+      <div>Tasks</div>
+      <div>
+        {tasks?.map(({ _id, text }) => (
+          <div key={_id}>{text}</div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default Home;
