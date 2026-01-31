@@ -20,7 +20,7 @@ import {
   UserCog,
   UserRound,
 } from "lucide-react";
-import { Link, Outlet, useLocation } from "react-router";
+import { Link, NavLink, Outlet, useLocation } from "react-router";
 
 const AppLayout = () => {
   const location = useLocation();
@@ -61,10 +61,11 @@ const AppLayout = () => {
           <h6 className="mr-2 text-sm text-muted-foreground">Logo</h6>
           <h1 className="text-lg font-semibold">FleetBinder</h1>
           <SidebarTrigger />
-
-          <ModeToggle />
-          <div className="ml-auto mr-2 flex h-10 w-10 items-center justify-center rounded-full bg-stone-400">
-            <small className="text-xs">User</small>
+          <div className="ml-auto flex gap-2 items-center">
+            <ModeToggle />
+            <div className="ml-auto mr-2 flex h-10 w-10 items-center justify-center rounded-full bg-stone-400">
+              <small className="text-xs">User</small>
+            </div>
           </div>
         </header>
         {/* End App Header Component */}
@@ -105,10 +106,13 @@ const AppLayout = () => {
                           tooltip={item.title}
                           isActive={item.url === location.pathname}
                         >
-                          <Link to={item.url}>
-                            <item.icon strokeWidth={2.5} />
-                            <span>{item.title}</span>
-                          </Link>
+                          <NavLink
+                            to={item.url}
+                            className="flex items-center gap-2 no-underline text-sidebar-foreground visited:text-sidebar-foreground"
+                          >
+                            <item.icon className="size-5" strokeWidth={2.5} />
+                            <span className="truncate">{item.title}</span>
+                          </NavLink>
                         </SidebarMenuButton>
                       </SidebarMenuItem>
                     ))}
