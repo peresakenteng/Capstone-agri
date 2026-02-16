@@ -1,3 +1,4 @@
+import { ModeToggle } from "@/components/mode-toggle";
 import {
   Sidebar,
   SidebarContent,
@@ -61,6 +62,7 @@ const AppLayout = () => {
           <h1 className="text-lg font-semibold">FleetBinder</h1>
           <SidebarTrigger />
 
+          <ModeToggle />
           <div className="ml-auto mr-2 flex h-10 w-10 items-center justify-center rounded-full bg-stone-400">
             <small className="text-xs">User</small>
           </div>
@@ -97,7 +99,7 @@ const AppLayout = () => {
                   <SidebarGroupLabel>Platform</SidebarGroupLabel>
                   <SidebarMenu>
                     {sidebarItems.map((item) => (
-                      <SidebarMenuItem>
+                      <SidebarMenuItem key={item.title}>
                         <SidebarMenuButton
                           asChild
                           tooltip={item.title}
