@@ -14,6 +14,9 @@ createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <ClerkProvider
       publishableKey={import.meta.env.VITE_CLERK_PUBLISHABLE_KEY as string}
+      appearance={{
+        cssLayerName: "clerk",
+      }}
     >
       <ConvexProviderWithClerk client={convex} useAuth={useAuth}>
         <ThemeProvider defaultTheme="light" storageKey="xyz-ui-theme">
