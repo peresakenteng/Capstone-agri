@@ -1,9 +1,11 @@
-import React from 'react'
+import Auth from "./auth";
 
-const Login = () => {
+const Login = ({ flow }: { flow: "signin" | "signup" }) => {
   return (
-    <div>Login</div>
-  )
-}
+    <div className="w-screen">
+      <Auth flow={flow} />
+    </div>
+  );
+};
 
-export default Login
+export default Login;

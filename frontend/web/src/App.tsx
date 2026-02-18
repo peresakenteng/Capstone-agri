@@ -16,8 +16,9 @@ function App() {
       <Route path="/" element={<Home />} />
 
       <Route path="/auth">
-        <Route index element={<Navigate to="login" replace />} />
-        <Route path="login" element={<Login />} />
+        <Route index element={<Navigate to="sign-in" replace />} />
+        <Route path="sign-in" element={<Login flow="signin" />} />
+        <Route path="sign-up" element={<Login flow="signup" />} />
         <Route path="register" element={<Register />} />
         <Route path="forgot-password" element={<ForgotPassword />} />
       </Route>
