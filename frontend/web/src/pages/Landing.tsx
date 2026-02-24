@@ -68,7 +68,7 @@ const Landing = () => {
               <Link to="/auth/sign-up">Get started</Link>
             </Button>
             <Button variant="ghost" size="lg" type="button">
-              Contact Sales
+              <Link to={`mailto:${salesEmail}`}>Contact Sales</Link>
             </Button>
           </div>
         </div>
