@@ -5,6 +5,13 @@
 
 @custom-variant dark (&:is(.dark *));
 
+
+html {
+  width: 100%;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
 :root {
   /* For macOS scroll behavior */
   overscroll-behavior: none;
@@ -66,9 +73,10 @@ a:hover {
 
 body {
   margin: 0;
-  display: flex;
-  place-items: center;
+  /* display: flex;
+  place-items: center; */
   min-width: 320px;
+  width: 100%;
   min-height: 100vh;
 }
 
@@ -153,5 +161,9 @@ body {
   }
   body {
     @apply bg-background text-foreground;
+  }
+  #root {
+    width: 100%;
+    min-width: 0;
   }
 }
