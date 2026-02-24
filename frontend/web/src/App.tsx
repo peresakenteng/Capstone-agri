@@ -1,5 +1,4 @@
 import { Navigate, Route, Routes } from "react-router";
-import Home from "./pages/Home";
 import Dashboard from "./pages/app/Dashboard";
 import Login from "./pages/auth/Login";
 import Register from "./pages/auth/Register";
@@ -9,11 +8,12 @@ import Profile from "./pages/app/Profile";
 import Trucks from "./pages/app/Trucks";
 import Trailers from "./pages/app/Trailers";
 import Drivers from "./pages/app/Drivers";
+import Landing from "./pages/Landing";
 
 function App() {
   return (
     <Routes>
-      <Route path="/" element={<Home />} />
+      <Route path="/" element={<Landing />} />
 
       <Route path="/auth">
         <Route index element={<Navigate to="sign-in" replace />} />
