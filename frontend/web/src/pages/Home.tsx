@@ -19,7 +19,7 @@ const Home = () => {
   };
 
   return (
-    <div className="w-screen flex gap-24 items-center justify-around">
+    <div className="w-full min-w-0 flex gap-24 items-center justify-around">
       <div>Tasks</div>
       <Button className="w-20" onClick={() => navigate("/app")}>
         Login

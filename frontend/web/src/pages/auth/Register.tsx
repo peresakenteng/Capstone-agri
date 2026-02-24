@@ -2,8 +2,10 @@ import React from 'react'
 
 const Register = () => {
   return (
-    <div>Register</div>
-  )
-}
+    <div className="min-h-screen w-full flex items-center justify-center">
+      Register
+    </div>
+  );
+};
 
 export default Register
