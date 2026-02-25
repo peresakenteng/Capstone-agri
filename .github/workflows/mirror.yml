@@ -1,0 +1,22 @@
+name: Mirror all refs to personal repo
+
+on:
+  push:
+    branches:
+      - "**"
+    tags:
+      - "**"
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # REQUIRED for full history
+
+      - name: Push mirror
+        run: |
+          git remote add personal https://x-access-token:${{ secrets.PERSONAL_PAT }}@github.com/SimonKroll/NDSU-FleetBinder-Pro-relay.git
+          git push --mirror personal
